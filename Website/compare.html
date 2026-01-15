@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Phones - Team7Mobiles</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+
+    <style>
+        .section-header {
+            margin: 40px 0 20px;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        .phone-select {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        
+        .th-highlight {
+            position: relative;
+        }
+
+        .th-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0d6efd;
+        }
+
+        .table-enhanced {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .table-container-border {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+
+  
+        tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+     
+        .help-panel {
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 300px;
+            z-index: 1000;
+        }
+
+  
+        .feature-highlight-msg {
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Team7Mobiles</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="compare.html">Compare</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container mt-4">
+        <h1>Compare Smartphones</h1>
+        <p class="lead">Compare specifications side by side to find your perfect phone</p>
+    </div>
+
+ 
+    <div class="container">
+        <div class="phone-select">
+            <div class="row">
+                <div class="col-md-5">
+                    <label for="phone1" class="form-label">Phone 1</label>
+                    <select class="form-select" id="phone1">
+                        <option selected>iPhone 14 Pro</option>
+                        <option>Samsung Galaxy S23 Ultra</option>
+                        <option>Google Pixel 7 Pro</option>
+                        <option>OnePlus 11</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label for="phone2" class="form-label">Phone 2</label>
+                    <select class="form-select" id="phone2">
+                        <option>iPhone 14 Pro</option>
+                        <option selected>Samsung Galaxy S23 Ultra</option>
+                        <option>Google Pixel 7 Pro</option>
+                        <option>OnePlus 11</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+    
+                    <button class="btn btn-warning w-100">Compare</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div class="container">
+        <h2 class="section-header">Phone Comparison</h2>
+        
+  
+        <h4>Basic Information</h4>
+        <div class="table-responsive mb-4">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Feature</th>
+                        <th scope="col">iPhone 14 Pro</th>
+                        <th scope="col">Samsung Galaxy S23 Ultra</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Release Date</th>
+                        <td>September 2022</td>
+                        <td>February 2023</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Operating System</th>
+                        <td>iOS 16</td>
+                        <td>Android 13, One UI 5.1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Display Size</th>
+                        <td>6.1 inches</td>
+                        <td>6.8 inches</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Resolution</th>
+                        <td>2556 x 1179 pixels</td>
+                        <td>3088 x 1440 pixels</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Refresh Rate</th>
+                        <td>120Hz</td>
+                        <td>120Hz</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+    
+        <h4>Hardware Specifications</h4>
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="table-dark">
+                        <th scope="col">Feature</th>
+                        <th scope="col">iPhone 14 Pro</th>
+                        <th scope="col">Samsung Galaxy S23 Ultra</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Processor</th>
+                        <td>Apple A16 Bionic</td>
+                        <td>Snapdragon 8 Gen 2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">RAM</th>
+                        <td>6GB</td>
+                        <td>8GB / 12GB</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Storage</th>
+                        <td>128GB / 256GB / 512GB / 1TB</td>
+                        <td>256GB / 512GB / 1TB</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Battery</th>
+                        <td>3200 mAh</td>
+                        <td>5000 mAh</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Charging</th>
+                        <td>27W wired, 15W wireless</td>
+                        <td>45W wired, 15W wireless</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+   
+        <h4>Camera Specifications</h4>
+        <div class="table-responsive mb-4">
+            <table class="table table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th scope="col">Feature</th>
+                        <th scope="col">iPhone 14 Pro</th>
+                        <th scope="col">Samsung Galaxy S23 Ultra</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Main Camera</th>
+                        <td>48MP, f/1.8</td>
+                        <td>200MP, f/1.7</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Ultra Wide</th>
+                        <td>12MP, f/2.2</td>
+                        <td>12MP, f/2.2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Telephoto</th>
+                        <td>12MP, f/2.8, 3x optical zoom</td>
+                        <td>10MP, f/2.4, 3x optical zoom</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Periscope Zoom</th>
+                        <td>N/A</td>
+                        <td>10MP, f/4.9, 10x optical zoom</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Selfie Camera</th>
+                        <td>12MP, f/1.9</td>
+                        <td>12MP, f/2.2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Video Recording</th>
+                        <td>4K@60fps, Dolby Vision HDR</td>
+                        <td>8K@30fps, 4K@60fps</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Team7Mobiles</h5>
+                    <p>Your trusted mobile phone store since 2020.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About Us</a></li>
+                        <li><a href="about.html" class="text-white">Privacy Policy</a></li>
+                        <li><a href="about.html" class="text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <address class="text-white">
+                        76b Srimath Anagarika Dharmapala Mawatha,<br>
+                        Colombo 00300<br>
+                        Email: info@Team7Mobiles.com<br>
+                        Phone: 070 389 3330
+                    </address>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col text-center">
+                    <p class="mb-0">© 2025 Team7Mobiles. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+ 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+
+    <script>
+    $(document).ready(function() {
+        // 1. DOM TRAVERSAL EXAMPLES
+        
+        // Example 1: Find all table headings and add a special class
+        $("table").find("th").addClass("th-highlight");
+        
+        // Example 2: Get the next sibling element of each h4
+        $("h4").next().addClass("table-enhanced");
+        
+        // Example 3: Get the parent container of each table
+        $("table").parent().addClass("table-container-border");
+        
+        
+        // 2. DOM MODIFICATION EXAMPLES
+        
+        // Example 1: Add a new element to the page
+        $(".container:first").prepend("<div class='alert alert-info'>Welcome to our phone comparison tool!</div>");
+        
+        // Example 2: Add phone ratings under each table
+        $("table").after("<div class='ratings mb-4'><p><strong>User Ratings:</strong> iPhone 14 Pro: 4.7/5 | Samsung Galaxy S23 Ultra: 4.8/5</p></div>");
+        
+        // Example 3: Add a floating help button
+        $("body").append("<button id='helpBtn' class='btn btn-info position-fixed bottom-0 end-0 m-3'>Need Help?</button>");
+        
+        
+        // 3. DOM ATTRIBUTE MODIFICATION
+        
+        // Example 1: Add tooltip attributes to phone model names in table headers
+        $("thead th:nth-child(2)").attr("title", "Apple's flagship smartphone");
+        $("thead th:nth-child(3)").attr("data-bs-toggle", "tooltip").attr("title", "Samsung's premium smartphone");
+        
+        // Example 2: Modify the Compare button attributes
+        $(".btn-warning").attr("id", "compareBtn").attr("data-action", "compare-phones");
+        
+        // Example 3: Add rel and target attributes to footer links
+        $("footer a").attr("target", "_blank").attr("rel", "noopener");
+        
+        
+        // 4. CSS MANIPULATION
+        
+        // Example 1: Change the color of selected elements
+        $(".section-header").css("color", "#0d6efd");
+        
+        // Example 2: Add multiple CSS properties to an element
+        $("#compareBtn").css({
+            "background-color": "#ff6b01",
+            "border-color": "#e25a00",
+            "box-shadow": "0 2px 5px rgba(0,0,0,0.2)"
+        });
+        
+        // Example 3: Change styles on hover with event binding
+        $("tbody tr").hover(
+            function() {
+                $(this).css("background-color", "#f0f9ff");
+            },
+            function() {
+                $(this).css("background-color", "");
+            }
+        );
+        
+        
+        // 5. JAVASCRIPT EFFECTS
+        
+        // Example 1: Fade in effects
+        $(".lead").hide().fadeIn(1500);
+        
+        // Example 2: Sliding effects for tables
+        $(".table-responsive").hide().slideDown(800);
+        
+        // Example 3: Toggle effect for the help button
+        $("#helpBtn").click(function() {
+            $("<div class='help-panel p-3 bg-light border position-fixed end-0 bottom-0 mb-5 me-3' style='display:none;'>"+
+              "<h5>Comparison Help</h5><p>Select two phones from the dropdown menus and click 'Compare' to see detailed specifications.</p>"+
+              "<button class='btn btn-sm btn-secondary close-help'>Close</button></div>")
+              .insertBefore($(this)).slideToggle();
+              
+            // Add click handler for the close button
+            $(".close-help").click(function() {
+                $(this).parent().slideUp(function() {
+                    $(this).remove();
+                });
+            });
+        });
+        
+        
+        // 6. HTML EVENTS
+        
+        // Example 1: Click event for the Compare button
+        $("#compareBtn").click(function() {
+            // Get selected phone values
+            let phone1 = $("#phone1").val();
+            let phone2 = $("#phone2").val();
+            
+            // Display a message
+            $("<div class='alert alert-success alert-dismissible fade show' role='alert'>" +
+              "Comparing " + phone1 + " with " + phone2 + "." +
+              "<button type='button' class='btn-close' data-bs-dismiss='alert'></button></div>")
+              .insertAfter(".phone-select");
+              
+            // Could also trigger actual comparison functionality here
+        });
+        
+        // Example 2: Change event for phone selection dropdowns
+        $("#phone1, #phone2").change(function() {
+            $(this).addClass("border-primary");
+            $("<span class='selected-indicator badge bg-primary ms-2'>Selected</span>")
+                .insertAfter($(this))
+                .fadeOut(2000, function() {
+                    $(this).remove();
+                });
+        });
+        
+        // Example 3: Double click event to highlight comparison rows
+        $("tbody tr").dblclick(function() {
+            $(this).toggleClass("table-success");
+            
+            // If selected, show a notification
+            if($(this).hasClass("table-success")) {
+                $("<div class='feature-highlight-msg text-success small mt-1'>" + 
+                  "You highlighted the " + $(this).find("th").text() + " feature</div>")
+                  .insertAfter($(this).closest("table"))
+                  .delay(3000)
+                  .fadeOut(function() {
+                      $(this).remove();
+                  });
+            }
+        });
+        
+        // Initialize Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+    });
+    </script>
+</body>
+</html>

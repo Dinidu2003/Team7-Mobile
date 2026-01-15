@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Team7Mobiles</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+
+    <style>
+        .product-filters {
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        .highlight {
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.7);
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+        .price-discount {
+            text-decoration: line-through;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            z-index: 1000;
+            display: none;
+        }
+        .compare-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+ 
+    <div id="notification" class="notification">
+        Item added to cart!
+    </div>
+
+ 
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Team7Mobiles</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="compare.html">Compare</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  
+    <div class="container mt-4">
+        <h1 id="page-title">Our Smartphone Collection</h1>
+        <p class="lead">Explore our wide range of smartphones from top brands</p>
+        <div id="feature-badge" class="badge bg-danger mb-3" style="display: none;">Hot Deals!</div>
+    </div>
+
+    
+    <div class="container">
+        <div class="product-filters">
+            <div class="row">
+                <div class="col-md-3">
+                    <select class="form-select" id="brand-filter">
+                        <option selected>Brand</option>
+                        <option>Apple</option>
+                        <option>Samsung</option>
+                        <option>Google</option>
+                        <option>Xiaomi</option>
+                        <option>OnePlus</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="price-filter">
+                        <option selected>Price Range</option>
+                        <option>Under $500</option>
+                        <option>$500 - $800</option>
+                        <option>$800 - $1200</option>
+                        <option>Above $1200</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="feature-filter">
+                        <option selected>Features</option>
+                        <option>5G Connectivity</option>
+                        <option>Wireless Charging</option>
+                        <option>Water Resistant</option>
+                        <option>High Refresh Rate</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                 
+                    <button class="btn btn-danger w-100" id="filter-button">Apply Filters</button>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="show-discounts">
+                        <label class="form-check-label" for="show-discounts">Show Discounted Items</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="container">
+        <div class="row" id="product-grid">
+       
+            <div class="col-md-4 col-lg-3 product-item" data-brand="Apple" data-price="999">
+                <div class="card mb-4 position-relative">
+                    <img src="ip14pro.jpg" class="card-img-top" alt="iPhone 14 Pro">
+                    <div class="card-body">
+                        <h5 class="card-title">iPhone 14 Pro</h5>
+                        <p class="card-text text-truncate">Latest Apple flagship with Dynamic Island.</p>
+                        <p class="text-primary fw-bold">$999</p>
+                        <div class="d-grid">
+                            <a href="#" class="btn btn-outline-primary add-to-cart-btn">Add to Cart</a>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-2 compare-btn">Add to Compare</button>
+                    </div>
+                </div>
+            </div>
+            
+       
+            <div class="col-md-4 col-lg-3 product-item" data-brand="Apple" data-price="799">
+                <div class="card mb-4 position-relative">
+                    <img src="ip14.webp" class="card-img-top" alt="iPhone 14">
+                    <div class="card-body">
+                        <h5 class="card-title">iPhone 14</h5>
+                        <p class="card-text text-truncate">Powerful A15 chip with great camera system.</p>
+                        <p class="text-primary fw-bold">$799</p>
+                        <div class="d-grid">
+                            <a href="#" class="btn btn-outline-primary add-to-cart-btn">Add to Cart</a>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-2 compare-btn">Add to Compare</button>
+                    </div>
+                </div>
+            </div>
+            
+          
+            <div class="col-md-4 col-lg-3 product-item" data-brand="Samsung" data-price="1199">
+                <div class="card mb-4 position-relative">
+                    <img src="s23u.jpg" class="card-img-top" alt="Samsung Galaxy S23 Ultra">
+                    <div class="card-body">
+                        <h5 class="card-title">Galaxy S23 Ultra</h5>
+                        <p class="card-text text-truncate">Premium Android with powerful camera.</p>
+                        <p class="text-primary fw-bold">$1199</p>
+                        <div class="d-grid">
+                            <a href="#" class="btn btn-outline-primary add-to-cart-btn">Add to Cart</a>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-2 compare-btn">Add to Compare</button>
+                    </div>
+                </div>
+            </div>
+            
+          
+            <div class="col-md-4 col-lg-3 product-item" data-brand="Samsung" data-price="999">
+                <div class="card mb-4 position-relative">
+                    <img src="s23+.jpg" class="card-img-top" alt="Samsung Galaxy S23+">
+                    <div class="card-body">
+                        <h5 class="card-title">Galaxy S23+</h5>
+                        <p class="card-text text-truncate">Premium experience with large screen.</p>
+                        <p class="text-primary fw-bold">$999</p>
+                        <div class="d-grid">
+                            <a href="#" class="btn btn-outline-primary add-to-cart-btn">Add to Cart</a>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-2 compare-btn">Add to Compare</button>
+                    </div>
+                </div>
+            </div>
+            
+         
+            <div class="col-md-4 col-lg-3 product-item" data-brand="Google" data-price="899">
+                <div class="card mb-4 position-relative">
+                    <img src="gp7p.png" class="card-img-top" alt="Google Pixel 7 Pro">
+                    <div class="card-body">
+                        <h5 class="card-title">Pixel 7 Pro</h5>
+                        <p class="card-text text-truncate">Exceptional camera system with Google AI.</p>
+                        <p class="text-primary fw-bold">$899</p>
+                        <div class="d-grid">
+                            <a href="#" class="btn btn-outline-primary add-to-cart-btn">Add to Cart</a>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-2 compare-btn">Add to Compare</button>
+                    </div>
+                </div>
+            </div>
+            
+          
+            <div class="col-md-4 col-lg-3 product-item" data-brand="Google" data-price="599">
+                <div class="card mb-4 position-relative">
+                    <img src="gp7.jpg" class="card-img-top" alt="Google Pixel 7">
+                    <div class="card-body">
+                        <h5 class="card-title">Pixel 7</h5>
+                        <p class="card-text text-truncate">Pure Android experience with amazing camera.</p>
+                        <p class="text-primary fw-bold">$599</p>
+                        <div class="d-grid">
+                            <a href="#" class="btn btn-outline-primary add-to-cart-btn">Add to Cart</a>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-2 compare-btn">Add to Compare</button>
+                    </div>
+                </div>
+            </div>
+            
+          
+            <div class="col-md-4 col-lg-3 product-item" data-brand="OnePlus" data-price="699">
+                <div class="card mb-4 position-relative">
+                    <img src="op11.jpg" class="card-img-top" alt="OnePlus 11">
+                    <div class="card-body">
+                        <h5 class="card-title">OnePlus 11</h5>
+                        <p class="card-text text-truncate">Fast performance with Hasselblad cameras.</p>
+                        <p class="text-primary fw-bold">$699</p>
+                        <div class="d-grid">
+                            <a href="#" class="btn btn-outline-primary add-to-cart-btn">Add to Cart</a>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-2 compare-btn">Add to Compare</button>
+                    </div>
+                </div>
+            </div>
+            
+          
+            <div class="col-md-4 col-lg-3 product-item" data-brand="Xiaomi" data-price="899">
+                <div class="card mb-4 position-relative">
+                    <img src="x13p.jpg" class="card-img-top" alt="Xiaomi 13 Pro">
+                    <div class="card-body">
+                        <h5 class="card-title">Xiaomi 13 Pro</h5>
+                        <p class="card-text text-truncate">Leica partnership with great value.</p>
+                        <p class="text-primary fw-bold">$899</p>
+                        <div class="d-grid">
+                            <a href="#" class="btn btn-outline-primary add-to-cart-btn">Add to Cart</a>
+                        </div>
+                        <button class="btn btn-sm btn-secondary mt-2 compare-btn">Add to Compare</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Team7Mobiles</h5>
+                    <p>Your trusted mobile phone store since 2020.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About Us</a></li>
+                        <li><a href="about.html" class="text-white">Privacy Policy</a></li>
+                        <li><a href="about.html" class="text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <address class="text-white">
+                        76b Srimath Anagarika Dharmapala Mawatha,<br>
+                        Colombo 00300<br>
+                        Email: info@Team7Mobiles.com<br>
+                        Phone: 070 389 3330
+                    </address>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col text-center">
+                    <p class="mb-0">© 2025 Team7Mobiles. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    $(document).ready(function() {
+        let compareCount = 0;
+
+        //  DOM TRAVERSAL EXAMPLES 
+
+        // Example 1: Finding all card elements and getting their titles
+        $("#product-grid .card").each(function() {
+            let productName = $(this).find('.card-title').text();
+            console.log("Product found: " + productName);
+        });
+
+        // Example 2: Finding parent elements and siblings
+        $(".add-to-cart-btn").on('click', function(e) {
+            e.preventDefault();
+            let cardBody = $(this).parent().parent();
+            let productTitle = cardBody.siblings().addBack().find('.card-title').text();
+            showNotification("Added " + productTitle + " to cart!");
+        });
+
+        // Example 3: Finding specific children
+        $("#product-grid").children().first().addClass('first-product');
+        
+        //  DOM MODIFICATION EXAMPLES 
+
+        // Example 1: Adding new elements
+        $("#page-title").after('<p class="text-muted" id="promo-text">Special offers available for a limited time!</p>');
+        
+        // Example 2: Removing elements
+        $("#filter-button").click(function() {
+            if($("#feature-filter").val() !== "Features") {
+                $("#promo-text").remove();
+            }
+        });
+        
+        // Example 3: Replacing content
+        $(".compare-btn").click(function() {
+            $(this).text("Added to Compare");
+            
+            // Create compare badge if it doesn't exist
+            let card = $(this).closest('.card');
+            if (card.find('.compare-badge').length === 0) {
+                compareCount++;
+                card.append('<div class="compare-badge">' + compareCount + '</div>');
+            }
+        });
+        
+        //  DOM ATTRIBUTE MODIFICATION EXAMPLES 
+
+        // Example 1: Changing src attribute
+        $(".card-img-top").on('error', function() {
+            $(this).attr('src', 'placeholder.jpg');
+        });
+        
+        // Example 2: Adding new data attributes
+        $("#show-discounts").change(function() {
+            if($(this).is(':checked')) {
+                $(".product-item").each(function() {
+                    let price = parseInt($(this).attr('data-price'));
+                    $(this).attr('data-discount', Math.round(price * 0.9));
+                    
+                    // Also show the discount visually
+                    let priceEl = $(this).find('.text-primary');
+                    let originalPrice = priceEl.text();
+                    priceEl.before('<p class="price-discount">' + originalPrice + '</p>');
+                    priceEl.text('$' + Math.round(price * 0.9));
+                });
+            } else {
+                $(".product-item").each(function() {
+                    $(this).removeAttr('data-discount');
+                    
+                    // Restore original price display
+                    $(this).find('.price-discount').remove();
+                    let price = $(this).attr('data-price');
+                    $(this).find('.text-primary').text('$' + price);
+                });
+            }
+        });
+        
+        // Example 3: Toggling attributes
+        $(".card").hover(
+            function() {
+                $(this).attr('data-hover', 'true');
+            },
+            function() {
+                $(this).removeAttr('data-hover');
+            }
+        );
+        
+        //  CSS MANIPULATION EXAMPLES 
+
+        // Example 1: Changing background color
+        $("#filter-button").click(function() {
+            $('.product-filters').css('background-color', '#e9ecef');
+            setTimeout(function() {
+                $('.product-filters').css('background-color', '#f8f9fa');
+            }, 500);
+        });
+        
+        // Example 2: Adding and removing CSS classes
+        $(".card").hover(
+            function() {
+                $(this).addClass('highlight');
+            },
+            function() {
+                $(this).removeClass('highlight');
+            }
+        );
+        
+        // Example 3: Directly manipulating multiple CSS properties
+        $("#brand-filter").change(function() {
+            let selectedBrand = $(this).val();
+            if(selectedBrand !== "Brand") {
+                // Find products matching the brand
+                $(".product-item").each(function() {
+                    if($(this).attr('data-brand') === selectedBrand) {
+                        $(this).find('.card').css({
+                            'border-color': '#28a745',
+                            'border-width': '2px'
+                        });
+                    } else {
+                        $(this).find('.card').css({
+                            'border-color': '#dee2e6',
+                            'border-width': '1px'
+                        });
+                    }
+                });
+            } else {
+                // Reset all borders
+                $(".card").css({
+                    'border-color': '#dee2e6',
+                    'border-width': '1px'
+                });
+            }
+        });
+        
+        //  JAVASCRIPT EFFECTS EXAMPLES 
+
+        // Example 1: Fade effects
+        $("#feature-badge").fadeIn(1000);
+        
+        // Example 2: Slide effects with callback
+        $(".navbar-brand").click(function(e) {
+            e.preventDefault();
+            $("#page-title").slideUp(300).slideDown(300);
+        });
+        
+        // Example 3: Custom animation effect
+        function showNotification(message) {
+            $("#notification").text(message).fadeIn(500).delay(2000).fadeOut(500);
+        }
+        
+        //  HTML EVENTS EXAMPLES 
+
+        // Example 1: Click events
+        $(".card-title").click(function() {
+            $(this).css('color', '#007bff');
+            
+            // Reset other titles
+            $(".card-title").not(this).css('color', '');
+        });
+        
+        // Example 2: Change events
+        $("#price-filter").change(function() {
+            let selectedOption = $(this).val();
+            
+            // Add a visual indicator that the filter changed
+            $(this).css('font-weight', 'bold');
+            setTimeout(function() {
+                $("#price-filter").css('font-weight', 'normal');
+            }, 1000);
+        });
+        
+        // Example 3: Hover events with event delegation
+        $("#product-grid").on({
+            mouseenter: function() {
+                $(this).find('.btn-outline-primary').removeClass('btn-outline-primary').addClass('btn-primary');
+            },
+            mouseleave: function() {
+                $(this).find('.btn-primary').removeClass('btn-primary').addClass('btn-outline-primary');
+            }
+        }, '.card');
+    });
+    </script>
+</body>
+</html>

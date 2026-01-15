@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Team7Mobiles</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+ 
+    <style>
+        .hero-section {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            margin-bottom: 30px;
+        }
+        .feature-box {
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        .team-member {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        .milestone {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .value-card {
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+        .progress {
+            height: 25px;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background-color: #ffff99;
+            transition: background-color 0.5s;
+        }
+        .enlarged-text {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .team-member-info {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        .active-nav {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Team7Mobiles</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="compare.html">Compare</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <h1 id="main-heading">About Team7Mobiles</h1>
+                    <p class="lead">We're more than just a phone store - we're tech enthusiasts dedicated to connecting you with the perfect device.</p>
+                    <p>Founded in 2020, Team7Mobiles has quickly grown to become a trusted name in mobile retail. Our mission is to simplify the phone buying experience while providing expert advice and exceptional customer service.</p>
+                    <button id="read-more-btn" class="btn btn-primary mt-3">Read More</button>
+                </div>
+                <div class="col-md-5">
+                    <img src="logo.png" alt="Team7Mobiles store" class="img-fluid rounded shadow" id="logo-image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <h2 class="text-center mb-4">Our Story</h2>
+                <div class="card border-0 shadow">
+                    <div class="card-body p-4">
+                        <p class="story-paragraph">Team7Mobiles began with a simple idea: create a mobile phone store that treats customers like people, not transactions. Our founder, Navida Ninduwara, was frustrated with the impersonal experience of buying phones from large retailers and wanted to build something better.</p>
+                        
+                        <p class="story-paragraph">Starting with just a small shop in Dehiwala, we focused on providing honest advice and personalized recommendations. Word quickly spread about our knowledgeable staff and no-pressure approach.</p>
+                        
+                        <p class="story-paragraph">Within our first year, we expanded to our current flagship location at 76b Srimath Anagarika Dharmapala Mawatha. Today, we serve thousands of customers each month, both in-store and through our growing online presence.</p>
+                        
+                        <p class="story-paragraph">While we've grown, our core values remain the same: expertise, honesty, and putting customers first. Whether you're a tech novice or smartphone expert, we're here to help you find the perfect device for your needs and budget.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container mb-5">
+        <h2 class="text-center mb-4 section-title">Our Core Values</h2>
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card value-card shadow h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-box bg-primary bg-opacity-10 mb-3 mx-auto" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                            <i class="bi bi-lightbulb text-primary" style="font-size: 2rem;"></i>
+                        </div>
+                        <h4 class="card-title value-title">Expertise</h4>
+                        <p class="card-text">Our team stays on the cutting edge of mobile technology to provide you with informed recommendations and solutions.</p>
+                    </div>
+                </div>
+            </div>
+            
+   
+            <div class="col-md-4">
+                <div class="card value-card shadow h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-box bg-success bg-opacity-10 mb-3 mx-auto" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                            <i class="bi bi-heart text-success" style="font-size: 2rem;"></i>
+                        </div>
+                        <h4 class="card-title value-title">Customer First</h4>
+                        <p class="card-text">We believe in building long-term relationships, not just making quick sales. Your satisfaction is our priority.</p>
+                    </div>
+                </div>
+            </div>
+            
+        
+            <div class="col-md-4">
+                <div class="card value-card shadow h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-box bg-warning bg-opacity-10 mb-3 mx-auto" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                            <i class="bi bi-shield-check text-warning" style="font-size: 2rem;"></i>
+                        </div>
+                        <h4 class="card-title value-title">Integrity</h4>
+                        <p class="card-text">We believe in honest pricing, transparent policies, and only recommending what truly meets your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <h2 class="text-center mb-4">Our Growth</h2>
+                <div class="card border-0 shadow">
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Customer Satisfaction</span>
+                                <span class="percentage">97%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 97%" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Product Range Growth (Since 2020)</span>
+                                <span class="percentage">85%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Repeat Customer Rate</span>
+                                <span class="percentage">78%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 78%" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Same-Day Service Rate</span>
+                                <span class="percentage">92%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container mb-5">
+        <h2 class="text-center mb-4">Meet Our Team</h2>
+        <div class="row">
+     
+            <div class="col">
+                <div class="team-member" data-role="Founder & CEO" data-bio="Started Team7Mobiles with a vision to revolutionize the mobile retail experience in Sri Lanka.">
+                    <img src="user1.jpg" alt="Navida Ninduwara" class="shadow team-img">
+                    <h5>Navida Ninduwara</h5>
+                    <p class="text-muted">Founder & CEO</p>
+                    <button class="btn btn-sm btn-info show-bio-btn">Show Bio</button>
+                    <div class="team-member-info"></div>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+    
+            <div class="col">
+                <div class="team-member" data-role="Technical Director" data-bio="Oversees all technical aspects of the business and stays ahead of mobile technology trends.">
+                    <img src="user2.jpg" alt="Dinidu Udesh" class="shadow team-img">
+                    <h5>Dinidu Udesh</h5>
+                    <p class="text-muted">Technical Director</p>
+                    <button class="btn btn-sm btn-info show-bio-btn">Show Bio</button>
+                    <div class="team-member-info"></div>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+        
+            <div class="col">
+                <div class="team-member" data-role="Customer Relations" data-bio="Ensures every customer has an exceptional experience from the moment they walk in the door.">
+                    <img src="user3.jpg" alt="Minuka Sanyuru" class="shadow team-img">
+                    <h5>Minuka Sanyuru</h5>
+                    <p class="text-muted">Customer Relations</p>
+                    <button class="btn btn-sm btn-info show-bio-btn">Show Bio</button>
+                    <div class="team-member-info"></div>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+        
+            <div class="col">
+                <div class="team-member" data-role="Product Specialist" data-bio="Expert in all things smartphones with an encyclopedic knowledge of device specifications.">
+                    <img src="user4.jpg" alt="Hiviru Dilneth" class="shadow team-img">
+                    <h5>Hiviru Dilneth</h5>
+                    <p class="text-muted">Product Specialist</p>
+                    <button class="btn btn-sm btn-info show-bio-btn">Show Bio</button>
+                    <div class="team-member-info"></div>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+         
+            <div class="col">
+                <div class="team-member" data-role="Product Specialist" data-bio="Specializes in helping customers find the perfect accessories for their devices.">
+                    <img src="user5.jpg" alt="Anuja Shavinda" class="shadow team-img">
+                    <h5>Anuja Shavinda</h5>
+                    <p class="text-muted">Product Specialist</p>
+                    <button class="btn btn-sm btn-info show-bio-btn">Show Bio</button>
+                    <div class="team-member-info"></div>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-dark rounded-circle"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container mb-5">
+        <h2 class="text-center mb-4">Our Journey</h2>
+        <div class="row">
+            <div class="col-lg-10 offset-lg-1">
+                <div class="row g-0">
+                    <div class="col-md-6 text-end pe-md-4">
+                        <div class="milestone shadow-sm milestone-item">
+                            <h5>2020</h5>
+                            <p>Team7Mobiles founded with our first small shop in Dehiwala.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6"></div>
+                </div>
+                
+                <div class="row g-0">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6 ps-md-4">
+                        <div class="milestone shadow-sm milestone-item">
+                            <h5>2021</h5>
+                            <p>Expanded to our flagship store location at 76b Srimath Anagarika Dharmapala Mawatha, Colombo 00300. Launched online store.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-0">
+                    <div class="col-md-6 text-end pe-md-4">
+                        <div class="milestone shadow-sm milestone-item">
+                            <h5>2022</h5>
+                            <p>Added repair services and launched our customer loyalty program.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6"></div>
+                </div>
+                
+                <div class="row g-0">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6 ps-md-4">
+                        <div class="milestone shadow-sm milestone-item">
+                            <h5>2023</h5>
+                            <p>Received "Best Mobile Retailer" award. Expanded product range to include smart home devices.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-0">
+                    <div class="col-md-6 text-end pe-md-4">
+                        <div class="milestone shadow-sm milestone-item">
+                            <h5>2024</h5>
+                            <p>Launched trade-in program and opened our second location in Metro Mall.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6"></div>
+                </div>
+                
+                <div class="row g-0">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6 ps-md-4">
+                        <div class="milestone shadow-sm milestone-item">
+                            <h5>2025</h5>
+                            <p>Celebrating 5 years with expanded services and our new website. Planning nationwide expansion.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2 text-center">
+                <div class="card bg-primary text-white p-4 shadow">
+                    <div class="card-body">
+                        <h3>Join the Team7Mobiles Family</h3>
+                        <p>Visit our store today and experience the Team7Mobiles difference. Our expert team is ready to help you find the perfect mobile solution.</p>
+                        <div class="mt-4">
+                            <a href="products.html" class="btn btn-light me-2">Browse Products</a>
+                            <a href="contact.html" class="btn btn-outline-light">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Team7Mobiles</h5>
+                    <p>Your trusted mobile phone store since 2020.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled quick-links">
+                        <li><a href="about.html" class="text-white">About Us</a></li>
+                        <li><a href="about.html" class="text-white">Privacy Policy</a></li>
+                        <li><a href="about.html" class="text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <address class="text-white">
+                        76b Srimath Anagarika Dharmapala Mawatha,<br>
+                        Colombo 00300<br>
+                        Email: <a href="#" id="email-link" class="text-white">info@Team7Mobiles.com</a><br>
+                        Phone: 070 389 3330
+                    </address>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col text-center">
+                    <p class="mb-0">© 2025 Team7Mobiles. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+ 
+    <script>
+        $(document).ready(function() {
+            // 1. DOM Traversal - Example 1: Find all story paragraphs and add a border bottom
+            $(".story-paragraph").each(function(index) {
+                $(this).css("border-bottom", "1px solid #eee").css("padding-bottom", "10px");
+                // Skip the last paragraph
+                if(index === $(".story-paragraph").length - 1) {
+                    $(this).css("border-bottom", "none");
+                }
+            });
+            
+            // 1. DOM Traversal - Example 2: Find all team members and add a hover effect
+            $(".team-member").hover(function() {
+                $(this).find("h5").css("color", "#0d6efd");
+            }, function() {
+                $(this).find("h5").css("color", "");
+            });
+            
+            // 1. DOM Traversal - Example 3: Parent traversal on footer quick links
+            $(".quick-links li").hover(function() {
+                $(this).parent().css("background-color", "rgba(255, 255, 255, 0.1)");
+            }, function() {
+                $(this).parent().css("background-color", "");
+            });
+            
+            // 2. DOM Modification - Example 1: Add content to team member info
+            $(".team-member").each(function() {
+                var role = $(this).data("role");
+                var bio = $(this).data("bio");
+                $(this).find(".team-member-info").html("<strong>" + role + "</strong><p>" + bio + "</p>");
+            });
+            
+            // 2. DOM Modification - Example 2: Add a "New" badge to 2025 milestone
+            $(".milestone-item").each(function() {
+                if($(this).find("h5").text() === "2025") {
+                    $(this).find("h5").after("<span class='badge bg-danger ms-2'>New</span>");
+                }
+            });          
+            
+            // 3. DOM Attribute Modification - Example 1: Change logo image attributes
+            $("#logo-image").attr({
+                "title": "Team7Mobiles Logo",
+                "alt": "Team7Mobiles Official Logo",
+                "data-original": "logo.png"
+            });
+            
+            // 3. DOM Attribute Modification - Example 2: Modify navbar links
+            $(".navbar-nav .nav-link").attr("data-bs-toggle", "tooltip").attr("data-bs-placement", "bottom");
+            $(".navbar-nav .nav-link").each(function() {
+                var linkText = $(this).text();
+                $(this).attr("title", "Go to " + linkText);
+            });
+            
+            // 3. DOM Attribute Modification - Example 3: Add attributes to team images
+            $(".team-img").attr("loading", "lazy").attr("data-enlargeable", "true").attr("data-gallery", "team-gallery");
+            
+            // 4. CSS Manipulation - Example 1: Change background color of value cards on hover
+            $(".value-card").hover(function() {
+                $(this).css("background-color", "#f8f9fa");
+            }, function() {
+                $(this).css("background-color", "");
+            });
+            
+            // 4. CSS Manipulation - Example 2: Highlight section titles on hover
+            $(".section-title, h2.text-center").hover(function() {
+                $(this).css({
+                    "color": "#0d6efd",
+                    "text-decoration": "underline"
+                });
+            }, function() {
+                $(this).css({
+                    "color": "",
+                    "text-decoration": ""
+                });
+            });
+            
+            // 4. CSS Manipulation - Example 3: Change text color of percentages
+            $(".percentage").css("color", "#0d6efd").css("font-weight", "bold");
+            
+            // 5. JavaScript Effects - Example 1: Fade in milestone items
+            $(".milestone-item").css("opacity", "0");
+            $(window).on("scroll", function() {
+                $(".milestone-item").each(function(i) {
+                    var bottom_of_object = $(this).offset().top + $(this).outerHeight();
+                    var bottom_of_window = $(window).scrollTop() + $(window).height();
+                    
+                    if(bottom_of_window > bottom_of_object) {
+                        $(this).animate({'opacity':'1'}, 500);
+                    }
+                });
+            });
+            
+            // 5. JavaScript Effects - Example 2: Slide toggle team member bio
+            $(".show-bio-btn").click(function() {
+                $(this).siblings(".team-member-info").slideToggle(300);
+                var btnText = $(this).text() === "Show Bio" ? "Hide Bio" : "Show Bio";
+                $(this).text(btnText);
+            });
+            
+            // 5. JavaScript Effects - Example 3: Animated progress bars
+            $(".progress-bar").each(function() {
+                var width = $(this).css("width");
+                $(this).css("width", "0").animate({width: width}, 1000);
+            });
+            
+            // 6. HTML Events - Example 1: Click event on Read More button
+            $("#read-more-btn").click(function() {
+                alert("Thanks for your interest! Continue scrolling to learn more about Team7Mobiles!");
+                $('html, body').animate({
+                    scrollTop: $(".story-paragraph").first().offset().top - 100
+                }, 500);
+            });
+            
+            // 6. HTML Events - Example 2: Double click event on value card titles
+            $(".value-title").dblclick(function() {
+                $(this).toggleClass("highlight");
+            });
+            
+            // 6. HTML Events - Example 3: Focus and blur events on email link
+            $("#email-link").on({
+                focus: function() {
+                    $(this).css("font-size", "1.1em");
+                },
+                blur: function() {
+                    $(this).css("font-size", "");
+                },
+                mouseenter: function() {
+                    $(this).css("text-decoration", "underline");
+                },
+                mouseleave: function() {
+                    $(this).css("text-decoration", "");
+                }
+            });
+
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+        });
+    </script>
+</body>
+</html>

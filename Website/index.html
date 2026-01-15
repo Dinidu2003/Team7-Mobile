@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team7Mobiles - Your Mobile Store</title>
+
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    
+    <style>
+  
+
+     
+        .nav-hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+      
+        .current-page {
+            font-weight: bold;
+        }
+
+        .active {
+            color: white !important;
+            text-decoration: underline !important;
+        }
+
+      
+        .card {
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+      
+        #newsletter {
+            margin-top: 40px;
+        }
+
+    
+        #topBanner {
+            margin-bottom: 0;
+        }
+
+        
+        .hero-section {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+            margin-bottom: 40px;
+        }
+
+        
+        .toggle-text {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #007bff;
+        }
+
+       
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer a {
+            color: #f8f9fa;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+      
+        .card-info {
+            margin-top: -10px;
+            margin-bottom: 15px;
+        }
+
+       
+        .badge {
+            vertical-align: middle;
+        }
+
+       
+        .favorite {
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+       
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            z-index: 1000;
+            display: none;
+        }
+
+      
+        .highlight {
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.7);
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+
+      
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 30px 0;
+            }
+            
+            .card-img-top {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <div id="notification" class="notification">
+        Item added to cart!
+    </div>
+
+   
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Team7Mobiles</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="compare.html">Compare</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1>Welcome to Team7Mobiles</h1>
+                    <p class="lead">Your one-stop destination for the latest smartphones and accessories.</p>
+                    
+                  
+                    <a href="products.html" class="btn btn-primary me-2">Browse Phones</a>
+                    <a href="compare.html" class="btn btn-outline-dark me-2">Compare Models</a>
+                    <button type="button" class="btn btn-success">Special Offers</button>
+                </div>
+                <div class="col-md-6">
+                    <img src="topimg.jpg" alt="Latest smartphone" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="container featured-products">
+        <h2 class="text-center mb-4">Featured Phones</h2>
+        <div class="row">
+
+            
+            <div class="col-md-4">
+                <div class="card mb-4">
+                  
+                    <img src="iphonehome.jpg" class="card-img-top img-thumbnail" alt="iPhone 14 Pro">
+                    <div class="card-body">
+                        <h5 class="card-title">iPhone 14 Pro</h5>
+                        <p class="card-text">Latest Apple flagship with ProMotion display and A16 Bionic chip. Perfect for photography and demanding tasks.</p>
+                        <p class="text-primary fw-bold">$999</p>
+                        <a href="products.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            
+           
+            <div class="col-md-4">
+                <div class="card mb-4">
+                  
+                    <img src="samsunghome.png" class="card-img-top rounded" alt="Samsung Galaxy S23 Ultra">
+                    <div class="card-body">
+                        <h5 class="card-title">Samsung Galaxy S23 Ultra</h5>
+                        <p class="card-text">Premium Android experience with S Pen and incredible camera system. Features a stunning display and all-day battery life.</p>
+                        <p class="text-primary fw-bold">$1199</p>
+                        <a href="products.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="col-md-4">
+                <div class="card mb-4">
+                  
+                    <img src="pixelhome.jpg" class="card-img-top img-fluid" alt="Google Pixel 7 Pro">
+                    <div class="card-body">
+                        <h5 class="card-title">Google Pixel 7 Pro</h5>
+                        <p class="card-text">Pure Android experience with exceptional camera and AI features. Google's best phone with regular software updates and unique features.</p>
+                        <p class="text-primary fw-bold">$899</p>
+                        <a href="products.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Team7Mobiles</h5>
+                    <p>Your trusted mobile phone store since 2020.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About Us</a></li>
+                        <li><a href="about.html" class="text-white">Privacy Policy</a></li>
+                        <li><a href="about.html" class="text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <address class="text-white">
+                        76b Srimath Anagarika Dharmapala Mawatha,<br>
+                        Colombo 00300<br>
+                        Email: info@Team7Mobiles.com<br>
+                        Phone: 070 389 3330
+                    </address>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col text-center">
+                    <p class="mb-0">© 2025 Team7Mobiles. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+
+    <script>
+  
+        $(document).ready(function() {
+            
+            //  DOM TRAVERSAL EXAMPLES 
+            
+            // Example 1: Find all navigation links and add a hover effect class
+            $("#navbarNav .nav-link").hover(function() {
+                // Find the parent li element and add a class
+                $(this).parent().addClass("nav-hover");
+            }, function() {
+                // Remove the class when not hovering
+                $(this).parent().removeClass("nav-hover");
+            });
+            
+            // Example 2: Find and highlight the current page in navigation
+            const currentPage = window.location.pathname.split("/").pop();
+            $("#navbarNav .nav-link").each(function() {
+                if($(this).attr("href") === currentPage) {
+                    $(this).addClass("active").parent().addClass("current-page");
+                }
+            });
+            
+            // Example 3: Find all featured phone cards and add interaction
+            $(".card").each(function(index) {
+                // Find the button within each card and modify it
+                $(this).find(".btn").attr("data-index", index).addClass("card-btn-" + index);
+                
+                // Find the price within each card
+                const priceElement = $(this).find(".text-primary");
+                priceElement.after("<p class='card-info small text-muted'>Free shipping available</p>");
+            });
+            
+            
+            //  DOM MODIFICATION EXAMPLES 
+            
+            // Example 1: Add a notification banner at the top of the page
+            $("nav").before("<div class='alert alert-info alert-dismissible fade show text-center' id='topBanner' role='alert'>Limited Time Offer: Free screen protector with every purchase! <button type='button' class='btn-close' data-bs-dismiss='alert'></button></div>");
+            
+            // Example 2: Add a newsletter signup at the bottom of featured products
+            $(".featured-products").after(`
+                <div class="container mb-5" id="newsletter">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h4>Subscribe to Our Newsletter</h4>
+                                    <p>Get the latest deals and phone releases straight to your inbox.</p>
+                                    <div class="input-group mb-3">
+                                        <input type="email" class="form-control" placeholder="Your Email Address">
+                                        <button class="btn btn-primary" type="button" id="subscribeBtn">Subscribe</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `);
+            
+            // Example 3: Add a "New" badge to the first featured phone
+            $(".card-title").first().after("<span class='badge bg-danger ms-2'>NEW</span>");
+            
+            
+            //  DOM ATTRIBUTE MODIFICATION EXAMPLES 
+            
+            // Example 1: Change the target attribute of footer links to open in new tab
+            $("footer a").attr("target", "_blank");
+            
+            // Example 2: Add data attributes to the featured phones for filtering
+            $(".card").eq(0).attr({
+                "data-brand": "apple",
+                "data-price-range": "premium"
+            });
+            
+            $(".card").eq(1).attr({
+                "data-brand": "samsung",
+                "data-price-range": "premium"
+            });
+            
+            $(".card").eq(2).attr({
+                "data-brand": "google", 
+                "data-price-range": "high"
+            });
+            
+            // Example 3: Modify the image src attributes on hover to show alternate views
+            const originalSrcs = [];
+            
+            $(".card-img-top").each(function(index) {
+                // Store original src
+                originalSrcs[index] = $(this).attr("src");
+                
+                // Create alternate src (in real app, you'd have actual alternate images)
+                const altSrc = originalSrcs[index].replace(".", "-alt.");
+                
+                // Store the alternate src as a data attribute
+                $(this).attr("data-alt-src", altSrc);
+            });
+            
+            
+            //  CSS MANIPULATION EXAMPLES 
+            
+            // Example 1: Change text color of headings when clicked
+            $("h1, h2, h5").click(function() {
+                $(this).css("color", "#007bff");
+            });
+            
+            // Example 2: Add hover effects to cards
+            $(".card").hover(
+                function() {
+                    $(this).css({
+                        "transform": "translateY(-10px)",
+                        "box-shadow": "0 15px 30px rgba(0,0,0,0.1)",
+                        "transition": "all 0.3s ease"
+                    });
+                },
+                function() {
+                    $(this).css({
+                        "transform": "translateY(0)",
+                        "box-shadow": "0 5px 15px rgba(0,0,0,0.05)",
+                        "transition": "all 0.3s ease"
+                    });
+                }
+            );
+            
+            // Example 3: Change the background color of the footer links on hover
+            $("footer a").hover(
+                function() {
+                    $(this).css({
+                        "background-color": "rgba(255,255,255,0.2)",
+                        "padding": "3px 6px",
+                        "border-radius": "3px"
+                    });
+                },
+                function() {
+                    $(this).css({
+                        "background-color": "transparent",
+                        "padding": "0",
+                        "border-radius": "0"
+                    });
+                }
+            );
+            
+            
+            //  JAVASCRIPT EFFECTS EXAMPLES 
+            
+            // Example 1: Fade in featured products one by one
+            $(".card").hide().each(function(index) {
+                $(this).delay(400 * index).fadeIn(1000);
+            });
+            
+            // Example 2: Slide down notification on page load
+            $("#topBanner").hide().slideDown(800);
+            
+            // Example 3: Create toggle effect for product descriptions
+            $(".card-text").each(function() {
+                const fullText = $(this).text();
+                const shortText = fullText.substring(0, 40) + "...";
+                
+                $(this).text(shortText).after(
+                    '<a href="#" class="toggle-text">Read More</a>'
+                );
+                
+                $(this).data("fullText", fullText).data("shortText", shortText);
+            });
+            
+            $(".toggle-text").click(function(e) {
+                e.preventDefault();
+                const cardText = $(this).prev(".card-text");
+                
+                if ($(this).text() === "Read More") {
+                    cardText.text(cardText.data("fullText"));
+                    $(this).text("Read Less");
+                } else {
+                    cardText.text(cardText.data("shortText"));
+                    $(this).text("Read More");
+                }
+            });
+            
+            
+            //  HTML EVENTS EXAMPLES 
+            
+            // Example 1: Click event for the "Special Offers" button
+            $(".btn-success").click(function(e) {
+                e.preventDefault();
+                alert("Special offers page coming soon! Check back next week for amazing deals.");
+            });
+            
+            // Example 2: Form submission event for the newsletter
+            $("#subscribeBtn").click(function() {
+                const email = $(this).prev("input").val();
+                if (email && email.includes("@")) {
+                    $(this).parent().html("<div class='alert alert-success mb-0'>Thanks for subscribing!</div>");
+                } else {
+                    $(this).parent().after("<div class='text-danger'>Please enter a valid email address</div>");
+                }
+            });
+            
+            // Example 3: Double-click event to mark products as favorites
+            $(".card-title").dblclick(function() {
+                if ($(this).find(".favorite").length) {
+                    $(this).find(".favorite").remove();
+                } else {
+                    $(this).append("<span class='favorite ms-2 text-danger'>❤</span>");
+                    alert("Added to favorites!");
+                }
+            });
+            
+            // Bonus Example: Mouseover event for navigation items
+            $(".nav-item").mouseover(function() {
+                $(this).find(".nav-link").css("text-decoration", "underline");
+            }).mouseout(function() {
+                $(this).find(".nav-link").css("text-decoration", "none");
+            });
+            
+            // Bonus Example: Keyup event for newsletter input
+            $("#newsletter input").keyup(function(e) {
+                if (e.key === "Enter") {
+                    $("#subscribeBtn").click();
+                }
+            });
+
+            // Notification function from product page
+            function showNotification(message) {
+                $("#notification").text(message).fadeIn(500).delay(2000).fadeOut(500);
+            }
+        });
+    </script>
+</body>
+</html>
